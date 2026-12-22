@@ -1,0 +1,25 @@
+public class missingNum{
+    public static void main(String[] args){
+
+    }
+    public static int missingNum(int arr[]) {
+        int n = 1+ arr.length;
+        int i = 0;
+        while(i<n){
+            if(arr[i] == i+1 || arr[i] == n) i++;
+            else{
+                int idx = arr[i];
+                int temp = arr[i];
+                arr[i] = arr[idx];
+                arr[idx] = temp;
+            }
+        }
+        for(i=0; i<n; i++){
+            if(arr[i] != i+1) return i+1;
+            
+        }
+        return n;
+    }
+    
+
+}

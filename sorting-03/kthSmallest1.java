@@ -1,0 +1,24 @@
+public class kthSmallest1 {
+    public static void main(String[] args) {
+        
+    }
+    public int kthSmallest(int[] arr, int k) {
+        // Code here
+        int n = arr.length;
+        for(int i=0; i<k; i++){
+            int min = Integer.MAX_VALUE, minIdx = -1;
+            for(int j=i;j<n;j++){
+                if(arr[j]<min){
+                    min = arr[j];
+                    minIdx = j;
+                }
+            }
+            
+            int temp = arr[i];
+            arr[i] = arr[minIdx];
+            arr[minIdx] = temp;
+        }
+        
+        return arr[k-1];
+    }
+}
